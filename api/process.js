@@ -1,5 +1,5 @@
 'use strict';
-const { candidates, fetchJSON, health } = require('../lib/cobalt');
+const { candidates, fetchJSON, health, safeCustom, ownInstance, authHeaders } = require('../lib/cobalt');
 
 const MODE = ['auto', 'audio', 'mute'];
 const QUAL = ['max', '4320', '2160', '1440', '1080', '720', '480', '360', '240', '144'];
@@ -18,6 +18,10 @@ function limited(ip) {
   return a.length > 30;
 }
 const pick = (v, list, d) => list.includes(String(v)) ? String(v) : d;
+const isWeb = u => typeof u === 'string' && /^https?:\/\//i.test(u);
+
+/* error yang layak dicoba lagi di server lain */
+const RETRY = /^api\.(auth|rate|capacity|generic|unreachable|timeout|fetch|youtube\.(login|token|decipher))/;
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -50,50 +54,60 @@ module.exports = async (req, res) => {
     youtubeBetterAudio: b.youtubeBetterAudio === true
   };
 
-  const custom = typeof b.instance === 'string' && b.instance ? b.instance : null;
-  const list = await candidates(custom);
+  const own = ownInstance();
+  let chosen = null;
+  if (b.instance === 'own') chosen = own && own.url;
+  else if (typeof b.instance === 'string' && b.instance) {
+    chosen = await safeCustom(b.instance);
+    if (!chosen) return res.status(400).json({ status: 'error', error: { code: 'api.server.invalid' } });
+  }
+
+  const list = await candidates(chosen);
+  const label = inst => own && inst === own.url ? 'own' : inst;
   const tried = [];
-  const deadline = Date.now() + 26000;
+  const deadline = Date.now() + 52000;
   let lastErr = { code: 'api.unreachable' };
 
-  for (const inst of list.slice(0, 6)) {
-    if (Date.now() > deadline) break;
+  for (const inst of list.slice(0, 7)) {
     const remain = deadline - Date.now();
-    const timeout = Math.max(4000, Math.min(tried.length ? 9000 : 18000, remain));
-    tried.push(inst);
+    if (remain < 3000) break;
+    /* instance sendiri di hosting gratis bisa butuh ±1 menit untuk bangun */
+    const isOwn = own && inst === own.url;
+    const timeout = Math.min(isOwn ? 40000 : 9000, remain);
+    tried.push(label(inst));
 
     let r;
     try {
       r = await fetchJSON(inst + '/', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        headers: { 'content-type': 'application/json', accept: 'application/json', ...authHeaders(inst) },
         body: JSON.stringify(payload)
       }, timeout);
     } catch {
       health.set(inst, { ok: false, ts: Date.now() });
-      lastErr = { code: 'api.fetch.fail' };
+      lastErr = { code: isOwn ? 'api.own.sleeping' : 'api.fetch.fail' };
       continue;
     }
 
     const d = r.data;
     if (!d) { health.set(inst, { ok: false, ts: Date.now() }); lastErr = { code: 'api.fetch.fail' }; continue; }
 
-    if (d.status === 'tunnel' || d.status === 'redirect' || d.status === 'picker') {
+    if (((d.status === 'tunnel' || d.status === 'redirect') && isWeb(d.url)) ||
+        (d.status === 'picker' && Array.isArray(d.picker) && d.picker.every(i => i && isWeb(i.url)))) {
       health.set(inst, { ok: true, ts: Date.now() });
-      return res.status(200).json({ ...d, instance: inst });
+      return res.status(200).json({ ...d, instance: label(inst) });
     }
     if (d.status === 'local-processing') { lastErr = { code: 'api.local_processing' }; continue; }
 
     const code = String((d.error && d.error.code) || 'api.generic').replace(/^error\./, '');
-    const retryable = r.status === 429 || r.status >= 500 ||
-      /^(auth|rate|fetch|capacity|generic|unreachable|timeout)/.test(code);
+    const retryable = [401, 403, 429].includes(r.status) || r.status >= 500 || RETRY.test(code);
     if (retryable) {
       health.set(inst, { ok: false, ts: Date.now() });
       lastErr = { code, context: d.error && d.error.context };
       continue;
     }
-    return res.status(200).json({ status: 'error', error: { code, context: d.error && d.error.context }, instance: inst });
+    return res.status(200).json({ status: 'error', error: { code, context: d.error && d.error.context }, instance: label(inst) });
   }
 
-  return res.status(502).json({ status: 'error', error: lastErr, tried });
+  return res.status(502).json({ status: 'error', error: lastErr, tried, hasOwn: !!own });
 };

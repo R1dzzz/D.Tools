@@ -295,4 +295,87 @@ section{scroll-margin-top:84px}
 .px-h.sm{font-size:15px;margin:0}
 .how-copy>p{margin-bottom:26px}
 .steps{list-style:none;display:flex;flex-direction:column;gap:18px;margin-bottom:26px}
-.steps li{display:flex;gap:18px;a
+.steps li{display:flex;gap:18px;align-items:flex-start}
+.step-no{font-family:"Silkscreen",monospace;font-size:12px;color:var(--muted);border:1px solid var(--line2);padding:2px 8px;flex:none}
+.steps strong{display:block;font-size:12px;letter-spacing:.12em;margin-bottom:2px}
+
+/* faq */
+.faq{display:flex;flex-direction:column;max-width:720px}
+.faq details{border-bottom:1px dashed var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--muted);font-size:14px;padding-bottom:18px;max-width:65ch}
+
+/* footer */
+.ftr{padding:30px 0 calc(30px + env(safe-area-inset-bottom))}
+.ftr-in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ftr-in span{margin-right:auto}
+.ftr .linklike{padding:8px 0}
+
+/* modal */
+.modal{margin:auto;width:min(480px,calc(100% - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line2);box-shadow:var(--shadow)}
+.modal::backdrop{background:var(--scrim)}
+.modal-in{padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal p{font-size:14px;margin-bottom:12px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;width:max-content;max-width:calc(100% - 32px);
+  background:var(--inv-bg);color:var(--inv-ink);padding:11px 16px;font-size:11px;font-weight:700;letter-spacing:.1em;text-align:center;
+  opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:.2s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* perbaikan & penyesuaian */
+[hidden]{display:none!important}
+.hero{padding:112px 0 48px}
+.hero-grid>*,.how-grid>*,.tool-body,.res-info{min-width:0}
+.hero .hl>span{animation:title-in .7s cubic-bezier(.2,.8,.2,1) both;transform:none;transition:none}
+.hero .hl:nth-child(2)>span{animation-delay:.08s}
+.hero .hl:nth-child(3)>span{animation-delay:.16s}
+@keyframes title-in{from{transform:translateY(112%)}}
+.btn-ghost:hover{color:var(--bg)}
+.dot.lock{background:var(--warn)}
+.errbox a{text-decoration:underline}
+.sec{padding:64px 0}
+
+@media (max-width:860px){
+  .hero-grid,.how-grid{grid-template-columns:1fr;gap:24px}
+  .hero-art,.how-art{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:92px 0 28px}
+  .eyebrow{margin-bottom:14px}
+  .hero-h{font-size:clamp(34px,11.5vw,52px);margin-bottom:14px;display:flex;flex-wrap:wrap;column-gap:.45em}
+  .hero-p{margin-bottom:0;font-size:14px}
+  .hero-cta{display:none}
+  .sec{padding:40px 0}
+  #tool{padding-top:28px}
+  section{scroll-margin-top:68px}
+  .sec-head{gap:10px;margin-bottom:18px}
+  .sec-head::after{min-width:0}
+  .tool-card{grid-template-columns:1fr}
+  .tool-card>.vlabel{display:none}
+  .tool-body{padding:16px}
+  .url-row{flex-wrap:wrap;gap:8px;padding:4px 10px 10px 12px}
+  #urlInput{flex:1 1 60%}
+  #pasteBtn{width:100%;justify-content:center;min-height:44px}
+  .modes{gap:6px}
+  .mode{flex-direction:column;gap:6px;padding:12px 4px;font-size:10px;text-align:center}
+  .opts{grid-template-columns:1fr 1fr;gap:14px 10px}
+  .adv-grid{grid-template-columns:1fr}
+  .btn-big{width:100%;justify-content:center}
+  .res-grid{grid-template-columns:1fr}
+  .res-thumb{border-right:0;border-bottom:1px dashed var(--line);min-height:170px}
+  .res-info{padding:16px}
+  .res-actions .btn{flex:1 1 45%;justify-content:center}
+  .srv-panel{padding:12px}
+  .row{flex-wrap:wrap}
+  .srv-custom input{flex:1 1 100%}
+  .menu-meta{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.hero{overflow:hidden}

@@ -80,19 +80,19 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow rv">MEDIA DOWNLOADER — V1.0<span class="cursor"></span></p>
+        <p class="eyebrow">MEDIA DOWNLOADER — V1.0<span class="cursor"></span></p>
         <h1 class="hero-h">
           <span class="hl"><span>SAVE</span></span>
           <span class="hl"><span>ANY</span></span>
           <span class="hl"><span>MEDIA.</span></span>
         </h1>
-        <p class="hero-p rv" data-d="2">Download video &amp; konversi MP3 dari YouTube, X, Instagram, TikTok, dan 20+ sumber lain. Gratis, tanpa iklan, tanpa akun.</p>
-        <div class="hero-cta rv" data-d="3">
+        <p class="hero-p">Download video &amp; konversi MP3 dari YouTube, X, Instagram, TikTok, dan 20+ sumber lain. Gratis, tanpa iklan, tanpa akun.</p>
+        <div class="hero-cta">
           <a class="btn" href="#tool">MULAI DOWNLOAD <span class="arr">↗</span></a>
           <a class="btn btn-ghost" href="#sources">LIHAT SUMBER</a>
         </div>
       </div>
-      <div class="hero-art rv" data-d="1" id="heroArt" aria-hidden="true">
+      <div class="hero-art" id="heroArt" aria-hidden="true">
         <svg viewBox="0 0 520 460" class="cubes">
           <circle cx="300" cy="210" r="180" class="orbit"/>
           <circle cx="300" cy="210" r="120" class="orbit o2"/>
@@ -132,14 +132,10 @@
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-in" id="ticker"></div>
-  </div>
-
   <!-- TOOL -->
   <section class="sec" id="tool">
     <div class="wrap">
-      <div class="sec-head rv">
+      <div class="sec-head">
         <span class="sec-no">01</span>
         <h2 class="sec-title">DOWNLOADER</h2>
         <button class="srv-chip" id="srvChip" aria-expanded="false">
@@ -149,7 +145,7 @@
         </button>
       </div>
 
-      <div class="tool-card rv" data-d="1">
+      <div class="tool-card">
         <span class="vlabel" aria-hidden="true">TEMPEL → SIMPAN</span>
         <div class="tool-body">
 
@@ -171,7 +167,7 @@
 
           <div class="backend-note" id="backendNote" hidden>
             <svg width="16" height="16"><use href="#i-alert"/></svg>
-            <span>Backend tidak terdeteksi. Deploy project ini ke Vercel (lihat README) agar fungsi download aktif.</span>
+            <span>Server download tidak bisa dihubungi. Coba lagi sebentar lagi.</span>
           </div>
 
           <label class="lbl" for="urlInput">TAUTAN MEDIA</label>
@@ -197,6 +193,7 @@
               <label class="lbl" for="quality">KUALITAS</label>
               <div class="sel"><select id="quality">
                 <option value="max">MAKSIMUM</option>
+                <option value="4320">4320P · 8K</option>
                 <option value="2160">2160P · 4K</option>
                 <option value="1440">1440P · 2K</option>
                 <option value="1080" selected>1080P · FHD</option>
@@ -274,7 +271,7 @@
       </div>
 
       <!-- HISTORY -->
-      <div class="hist rv" data-d="2">
+      <div class="hist">
         <div class="hist-head">
           <span class="vlabel h" aria-hidden="true">BARU DISIMPAN</span>
           <span class="lbl">RIWAYAT LOKAL</span>
@@ -289,19 +286,23 @@
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-in" id="ticker"></div>
+  </div>
+
   <!-- SOURCES -->
   <section class="sec" id="sources">
     <div class="wrap">
-      <div class="sec-head rv"><span class="sec-no">02</span><h2 class="sec-title">SUMBER DIDUKUNG</h2></div>
-      <div class="src-grid rv" data-d="1" id="srcGrid"></div>
-      <p class="muted sm rv" data-d="2">V = video · A = audio. Daftar mengikuti instance cobalt yang aktif; tidak semua layanan mendukung semua mode. Konten privat / dibatasi usia umumnya tidak dapat diakses server publik.</p>
+      <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">SUMBER DIDUKUNG</h2></div>
+      <div class="src-grid" id="srcGrid"></div>
+      <p class="muted sm">V = video, A = audio, F = foto. Daftar mengikuti instance cobalt yang aktif; tidak semua layanan mendukung semua mode. Konten privat / dibatasi usia umumnya tidak dapat diakses server publik.</p>
     </div>
   </section>
 
   <!-- HOW -->
   <section class="sec" id="how">
     <div class="wrap how-grid">
-      <div class="how-art rv" aria-hidden="true">
+      <div class="how-art" aria-hidden="true">
         <svg viewBox="0 0 220 150" class="blob">
           <g class="blob-shadow">
             <circle cx="30" cy="40" r="16"/><circle cx="78" cy="40" r="16"/><circle cx="126" cy="40" r="16"/><circle cx="174" cy="40" r="16"/>
@@ -320,7 +321,66 @@
         </svg>
       </div>
       <div class="how-copy">
-        <h2 class="px-h rv">WHY &amp; HOW?</h2>
-        <p class="muted rv" data-d="1">D.Tools lahir dari satu prinsip: menyimpan media seharusnya cepat, bersih, dan tanpa drama. Tanpa iklan, tanpa pelacak, tanpa akun. Antarmuka monokrom pixel ini adalah penghormatan pada software yang dibuat dengan niat.</p>
+        <h2 class="px-h">WHY &amp; HOW?</h2>
+        <p class="muted">D.Tools lahir dari satu prinsip: menyimpan media seharusnya cepat, bersih, dan tanpa drama. Tanpa iklan, tanpa pelacak, tanpa akun. Antarmuka monokrom pixel ini adalah penghormatan pada software yang dibuat dengan niat.</p>
         <ol class="steps">
-          <li class="rv" data-d="1"><span class="step-no">01</span><div><strong>TEMPEL TAUTAN</strong><p class="muted sm">Salin link dari aplikasi mana pun — YouTube, X, Instagram, TikTok, dan 
+          <li><span class="step-no">01</span><div><strong>TEMPEL TAUTAN</strong><p class="muted sm">Salin link dari aplikasi mana pun, misalnya YouTube, X, Instagram, atau TikTok, lalu tempel di kolom tautan.</p></div></li>
+          <li><span class="step-no">02</span><div><strong>PILIH FORMAT</strong><p class="muted sm">Video MP4, audio MP3, atau video tanpa suara. Atur kualitasnya kalau perlu.</p></div></li>
+          <li><span class="step-no">03</span><div><strong>SIMPAN FILE</strong><p class="muted sm">Tekan Download. Kalau unduhan tidak mulai otomatis, tekan Simpan File.</p></div></li>
+        </ol>
+        <a class="btn" href="#tool">COBA SEKARANG</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">TENTANG</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Apa itu D.Tools?<span class="adv-plus">+</span></summary>
+          <p>Tampilan sederhana untuk mengunduh video dan audio. Pemrosesannya memakai <a href="https://github.com/imputnet/cobalt" target="_blank" rel="noopener">cobalt</a>, proyek open source berlisensi AGPL-3.0.</p>
+        </details>
+        <details>
+          <summary>Kenapa kadang gagal?<span class="adv-plus">+</span></summary>
+          <p>Server komunitas gratis bisa mati, penuh, atau terkunci. YouTube juga sering memblokir alamat server hosting. Coba lagi, atau pilih server lain.</p>
+        </details>
+        <details>
+          <summary>Bagaimana supaya lebih stabil?<span class="adv-plus">+</span></summary>
+          <p>Pasang server cobalt sendiri lalu hubungkan ke D.Tools. Langkah-langkahnya ada di <a href="https://github.com/R1dzzz/D.Tools#readme" target="_blank" rel="noopener">README</a>.</p>
+        </details>
+        <details>
+          <summary>Apakah data saya disimpan?<span class="adv-plus">+</span></summary>
+          <p>Riwayat hanya ada di browser ini. Tautan yang kamu proses dikirim ke server download yang dipakai. Font dan gambar pratinjau dimuat dari Google dan YouTube.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <span class="muted sm">D.Tools V1.0</span>
+    <button class="linklike" id="termsBtn">SYARAT</button>
+    <a class="linklike" href="https://github.com/R1dzzz/D.Tools" target="_blank" rel="noopener">GITHUB</a>
+  </div>
+</footer>
+
+<dialog class="modal" id="terms" aria-labelledby="termsTitle">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 class="px-h sm" id="termsTitle">SYARAT PAKAI</h2>
+      <button class="icon-btn sm" id="termsClose" aria-label="Tutup"><svg width="15" height="15"><use href="#i-close"/></svg></button>
+    </div>
+    <p>Unduh hanya konten milik sendiri, berlisensi bebas, atau yang sudah diizinkan pemiliknya.</p>
+    <p>Mengunduh dari sebagian platform bisa melanggar aturan platform tersebut. Tanggung jawab ada pada pengguna.</p>
+    <p>D.Tools tidak menyimpan file di server sendiri dan tidak menjamin layanan selalu tersedia.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">D.Tools butuh JavaScript.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
